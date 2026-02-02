@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',cursive;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    text-align:center;
+}
+.container{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    position:relative;
+    max-width:90%;
+}
+h1{color:#ff4d6d;}
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    margin:10px;
+}
+#yesBtn{background:#ff4d6d;color:white;}
+#noBtn{background:gray;color:white;position:absolute;}
+#timer{font-size:18px;margin-bottom:10px;color:#333;}
+#message{color:#ff4d6d;margin-top:10px;height:24px;}
+#result{display:none;margin-top:15px;font-size:20px;color:#ff4d6d;}
+.whatsapp{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 20px;
+    background:#25D366;
+    color:white;
+    border-radius:20px;
+    text-decoration:none;
+}
+
+/* hearts/confetti */
+.heart{
+    position:fixed;
+    top:-10px;
+    font-size:20px;
+    animation:fall 4s linear forwards;
+}
+@keyframes fall{
+    to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="box">
+    <div id="timer">Time left to say YES ⏳ <span id="count">30</span>s</div>
+    <h1>Will you be my Valentine,     <div id="message"></div>
+
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+
+    <div id="result">
+        <p>Yay! We are a couple now ❤️</p>
+        <p>
+        From today, you are officially mine and I am officially yours.  
+        Let’s start a beautiful love story together 💌
+        </p>
+        <a class="whatsapp" href="https://wa.me/254113001500" target="_blank">
+            Chat with me on WhatsApp
+        </a>
+    </div>
+</div>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const box=document.getElementById("box");
+const result=document.getElementById("result");
+const message=document.getElementById("message");
+
+// Countdown timer
+let time=30;
+setInterval(()=>{
+    if(time>0){
+        time--;
+        document.getElementById("count").textContent=time;
+    }
+},1000);
+
+// Funny NO messages
+const funnyTexts=[
+"Are you sure? 😢",
+"Please don’t break my heart 💔",
+"NO is not working today 😂",
+"Try YES instead 😍",
+"You can’t escape love 😜"
+];
+let msgIndex=0;
+
+// Move NO button
+noBtn.addEventListener("mouseover",()=>{
+    const x=Math.random()*(box.clientWidth-80);
+    const y=Math.random()*(box.clientHeight-40);
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+
+    message.textContent=funnyTexts[msgIndex%funnyTexts.length];
+    msgIndex++;
+
+    if(navigator.vibrate){
+        navigator.vibrate(200);
+    }
+});
+
+// YES clicked
+yesBtn.addEventListener("click",()=>{
+    yesBtn.style.display="none";
+    noBtn.style.display="none";
+    message.style.display="none";
+    result.style.display="block";
+    startHearts();
+});
+
+// Confetti/hearts
+function startHearts(){
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*20+10)+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+    },200);
+}
+</script>
+
+</body>
+</html>
